@@ -469,7 +469,7 @@ console.log('\nthe way back');
      'the topbar keeps its back chevron at every width', `display: ${last}`);
 }
 
-// ------------------------------------------------- everything fetched is staged
+// ------------------------------------------------- everything fetched is copied
 /* The deploy workflow copies a NAMED list of top-level paths into _site, so a
  * directory the site fetches but the list does not name is a 404 on the live
  * site and fine on localhost. That is the failure mode the two missing logos
@@ -479,22 +479,22 @@ console.log('\nthe way back');
  * So: every top-level path index.html and the service worker reach for has to
  * be on the cp line. This is a read of the workflow, not a write. The token a
  * cloud run gets cannot edit one. */
-console.log('\neverything the site fetches is staged for deploy');
+console.log('\neverything the site fetches is copied for deploy');
 {
   const wf = readFileSync(path.join(ROOT, '.github/workflows/deploy.yml'), 'utf8');
   const cp = (wf.match(/cp -r ([\s\S]*?)\n\s*echo/) || [])[1] || '';
-  const staged = new Set(cp.replace(/\\\n/g, ' ').split(/\s+/)
+  const copied = new Set(cp.replace(/\\\n/g, ' ').split(/\s+/)
     .filter(Boolean).filter(w => w !== '_site/'));
-  ok(staged.size > 5, 'the staged list was actually found', [...staged].join(' '));
+  ok(copied.size > 5, 'the copy list was actually found', [...copied].join(' '));
 
   const wanted = new Set();
   const add = p => { const top = p.replace(/^\.\//, '').split('/')[0]; if (top) wanted.add(top); };
   for (const m of markup.matchAll(/(?:href|src)="(?!https?:|mailto:|#|data:)([^"]+)"/g)) add(m[1]);
   for (const m of readFileSync(path.join(ROOT, 'sw.js'), 'utf8')
     .matchAll(/'\.\/([^']+)'/g)) add('./' + m[1]);
-  const unstaged = [...wanted].filter(p => p && !staged.has(p) && existsSync(path.join(ROOT, p)));
-  eq(unstaged.length, 0, 'every top-level path the site fetches is on the cp line',
-     unstaged.join(', '));
+  const missing = [...wanted].filter(p => p && !copied.has(p) && existsSync(path.join(ROOT, p)));
+  eq(missing.length, 0, 'every top-level path the site fetches is on the cp line',
+     missing.join(', '));
 }
 
 // ------------------------------------------- the printer is handed a container

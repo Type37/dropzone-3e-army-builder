@@ -38,8 +38,8 @@ extracted images to explain things.
 ## What already exists
 
 **Dropfleet — `scenarios/dropfleet/index.html`.** A complete Dropfleet 2e
-scenario generator. One self-contained 100KB HTML file, staged but not yet
-committed at the time of writing. Deployed to
+scenario generator. One self-contained 100KB HTML file, not yet committed
+at the time of writing. Deployed to
 `jetwong.neocities.org/wargaming/dropfleet-commander/dropfleet-mission-maker`,
 which is outside the builder's own origin.
 

@@ -106,7 +106,7 @@ jobs:
           cp -r index.html favicon.ico manifest.webmanifest sw.js \
                 css js data assets scenarios interactive-rules \
                 _site/
-          echo "--- staged: $(du -sh _site | cut -f1) ---"
+          echo "--- copied: $(du -sh _site | cut -f1) ---"
           du -sh _site/* | sort -h
 
       # Pages serves css/ and js/ with a ~10 minute cache and no fingerprint,

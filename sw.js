@@ -25,7 +25,7 @@ const CORE = [
   // them. Neither is fatal missing — a <script> that 404s takes only itself
   // down, and both callers are guarded — but a precache list that does not
   // match what the page loads is a list nobody can trust, and this is the same
-  // shape of drift as a path missing from the deploy staging.
+  // shape of drift as a path missing from the deploy copy list.
   './js/count.js',
   './js/fleet-sync.js',
   './js/dzc-data.js',
