@@ -280,8 +280,8 @@
   function sizeCardHtml(g) {
     const cap = Math.floor((g.max || g.min) * 0.25);
     const groups = g.groupsPerExtra
-      ? `${g.maxGroups} Groups, +${g.groupsPerExtra.add} per ${g.groupsPerExtra.per} over ${g.groupsPerExtra.above}`
-      : `${g.maxGroups} Groups max`;
+      ? `≤&nbsp;${g.maxGroups} Groups, +${g.groupsPerExtra.add} per ${g.groupsPerExtra.per} over ${g.groupsPerExtra.above}`
+      : `≤&nbsp;${g.maxGroups} Groups`;
     const band = g.max == null ? `${g.min}pts and up` : `${g.min}–${g.max}pts`;
     return `<div class="game-size-option${g.id === picked.size ? ' selected' : ''}"
                  data-size="${g.id}" role="radio" tabindex="0"
@@ -291,7 +291,7 @@
       <div class="game-size-info">
         <div class="game-size-name">${esc(g.label)}</div>
         <div class="game-size-details">${band}</div>
-        <div class="game-size-details game-size-sub">${groups}, max ${cap}pts per Group</div>
+        <div class="game-size-details game-size-sub">${groups}, ≤&nbsp;${cap}pts per Group</div>
       </div>
     </div>`;
   }
