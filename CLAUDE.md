@@ -70,7 +70,10 @@ were all invented from scratch when a better version was already on disk.
 - A refusal must name the rule it is enforcing. That is the only copy that
   earns its place.
 - Sentence case always. Never all-caps.
-- **Interpunct (`·`): two uses in the entire app.** No more.
+- **No interpunct (`·`) anywhere in the app** (Jet, 2026-12-09: "my problem
+  is mid-dots"). It used to be allowed twice, in the footer; space separates
+  now. `scripts/test-house-rules.mjs` counts them in the HTML, JS, CSS and
+  scenario pages.
 - **Never write "datasheet."** Not in the UI, not in code, not in a comment,
   not in a variable name, not in the docs. It is not Jet's word — it came from
   the Dropfleet source and was smuggled in from there. The app already says

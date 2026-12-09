@@ -7309,7 +7309,6 @@ body[data-view="builder"] .game-info-footer {
   margin: 0 auto;
 }
 .gif-title { font-weight: var(--weight-bold); color: var(--ink-soft); font-family: var(--font-display); }
-.gif-sep { color: var(--ink-faint); }
 .game-info-footer a { color: var(--navy); text-decoration: none; }
 .game-info-footer a:hover { text-decoration: underline; }
 /* The WarLore wordmark keeps its gold-on-black brand even inside the footer

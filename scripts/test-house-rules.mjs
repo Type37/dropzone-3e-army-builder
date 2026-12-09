@@ -31,16 +31,16 @@ function rendered(file) {
 }
 
 // -------------------------------------------------------------- interpunct
-/* CLAUDE.md §3: "Interpunct (·): two uses in the entire app. No more."
+/* CLAUDE.md §3: no interpunct (·) anywhere in the app (Jet, 2026-12-09).
  *
  * The Dropfleet footer puts one between every pair -- five in its markup alone
  * -- which is exactly what the rule is a reaction to, so the source app is not
- * the answer here. Ours spends both in the footer. */
+ * the answer here. The budget was two, both in the footer, until Jet said
+ * mid-dots were the problem; the footer separates with space now. */
 console.log('\ninterpunct');
 const markup = rendered('index.html');
 const puncts = (markup.match(/·/g) || []).length;
-ok(puncts <= 2, 'at most two interpuncts reach the screen', `found ${puncts} in index.html`);
-eq(puncts, 2, 'both are in the footer, and nothing else has taken one');
+eq(puncts, 0, 'no interpunct reaches the screen from index.html');
 
 /* Most of the app's text is built in JS, not written in index.html, so
  * counting only the markup file left the rule enforced over the smaller half.
@@ -58,6 +58,25 @@ for (const f of readdirSync(path.join(ROOT, 'js')).filter(n => n.endsWith('.js')
 }
 eq(punctJs.length, 0, 'and nothing the JS renders spends another one');
 if (punctJs.length) console.error('        ' + punctJs.join('\n        '));
+
+/* CSS can draw one with `content:`, as the glyph or as the escape \b7, and the
+ * scenario pages are their own HTML and JS. Neither was read before. */
+const punctElse = [];
+const scan = (dir, exts) => {
+  for (const f of readdirSync(path.join(ROOT, dir)).filter(n => exts.some(e => n.endsWith(e)))) {
+    const src = readFileSync(path.join(ROOT, dir, f), 'utf8')
+      .replace(/\/\*[\s\S]*?\*\//g, '').replace(/<!--[\s\S]*?-->/g, '');
+    src.split('\n').forEach((line, i) => {
+      if (line.trim().startsWith('//')) return;
+      if (/·|&middot;|\\0*b7\b/i.test(line)) punctElse.push(`${dir}/${f}:${i + 1}`);
+    });
+  }
+};
+scan('css', ['.css']);
+scan('scenarios', ['.html', '.js', '.css']);
+scan('scenarios/shared', ['.html', '.js', '.css']);
+eq(punctElse.length, 0, 'and neither does the CSS or a scenario page');
+if (punctElse.length) console.error('        ' + punctElse.join('\n        '));
 
 
 // ------------------------------------------------------------- the banned word
