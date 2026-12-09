@@ -1,8 +1,8 @@
 {
   "faction": "fauna",
   "name": "Fauna",
-  "sourcePdf": "Fauna_Rules_Scenarios_261101.pdf",
-  "version": "261101",
+  "sourcePdf": "Fauna_Rules_Scenarios_261201.pdf",
+  "version": "261201",
   "units": [
     {
       "id": "apex-ferrum",
@@ -1002,6 +1002,77 @@
       "auxiliaryTransport": false,
       "selectable": false,
       "art": "assets/units/aeternae.webp"
+    },
+    {
+      "id": "kobaloi",
+      "faction": "fauna",
+      "name": "Kobaloi",
+      "category": "Fauna",
+      "squadMin": 1,
+      "squadMax": 2,
+      "points": 30,
+      "pointsRaw": "30pts",
+      "rare": false,
+      "unique": false,
+      "type": "Aircraft",
+      "base": "Fauna",
+      "stats": {
+        "Mv": "10”",
+        "A": "1",
+        "DP": "3"
+      },
+      "special": "Ev1, Voracious, Instinct: Hunt",
+      "variants": [],
+      "specialVariants": [],
+      "transport": {
+        "capacity": [],
+        "capacityMode": null,
+        "fills": []
+      },
+      "weapons": [
+        {
+          "name": "Talons",
+          "arc": "F/S/R",
+          "ma": "Full",
+          "r": "CC",
+          "att": "6",
+          "ac": "3+",
+          "e": "S3",
+          "special": "Dev 1",
+          "box": "all",
+          "variants": [],
+          "upgradePoints": null,
+          "exclusive": false,
+          "capacityDelta": [],
+          "boxUnresolved": false,
+          "choice": false
+        },
+        {
+          "name": "Comms Mimicry",
+          "arc": "F/S/R",
+          "ma": "Full",
+          "r": "10”",
+          "att": "1",
+          "ac": "A",
+          "e": "0",
+          "special": "Jammer",
+          "box": "all",
+          "variants": [],
+          "upgradePoints": null,
+          "exclusive": false,
+          "capacityDelta": [],
+          "boxUnresolved": false,
+          "choice": false
+        }
+      ],
+      "upgradeNote": null,
+      "swaps": [],
+      "groupEquivalent": null,
+      "gear": [],
+      "page": 30,
+      "auxiliaryTransport": false,
+      "selectable": false,
+      "art": "assets/units/kobaloi.webp"
     }
   ]
 }
