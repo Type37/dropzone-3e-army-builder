@@ -330,7 +330,7 @@
           <span class="dzc-cat" data-cat="${esc(u.category)}">${esc(u.category)}</span>
           <span>${esc(u.type || '')}</span>
           <span class="dzc-points">${pointsHtml(u)}</span>
-          <span class="dzc-squad">${sizeHtml(u)}</span>
+          <span>${sizeHtml(u)}</span>
           ${flags}
         </div>
         <div class="dzc-card-stats">${statsHtml(u)}</div>
