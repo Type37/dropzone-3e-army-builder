@@ -7,7 +7,7 @@ Written from the source, not from screenshots.
 built without checking here first, it came out worse than the thing that
 already existed.
 
-Source: `D:\wargaming\Web Apps\Dropfleet-Builder\js\app.js` (9,605 lines),
+Source: `D:\wargaming\Wargame-Web-Apps\Dropfleet-Builder\js\app.js` (9,605 lines),
 `index.html` (572), `css/app.css` (7,820). Line numbers below are `app.js`
 unless stated.
 
@@ -557,7 +557,7 @@ expectation ("it pops you in right away") matches the code, not the behaviour.
 ### To re-run this
 
 ```sh
-cd "D:/wargaming/Web Apps/Dropfleet-Builder" && python -m http.server 8901
+cd "D:/wargaming/Wargame-Web-Apps/Dropfleet-Builder" && python -m http.server 8901
 ```
 
 Then set `localStorage.dfc_force_desktop = '1'` before loading `/index.html`,

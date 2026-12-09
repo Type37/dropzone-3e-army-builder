@@ -348,6 +348,12 @@ Recorded in the handoff at the time, and still the root cause of most rework:
   New Army dialog, the Settings copy, Collection defaults, the wordmark — because
   the screen-by-screen audit of that app kept being skipped. That audit is now
   `DROPFLEET-REFERENCE.md`; it should have existed months ago.
+- **Stopped after one item when told to work autonomously.** Jet has said it
+  four separate ways — *"work autonomously until i wake up"*, *"you're getting
+  distracted, you're not doing any work"*, *"do you not understand how to
+  loop"*, *"why are you talking to me? that's not autonomous"*. Every one of
+  those followed Claude shipping something real and then stopping to describe
+  it. (Moved here from `CLAUDE.md` §7, 2026-11-04.)
 
 ---
 
@@ -373,5 +379,5 @@ being broken into every prompt.
 standing rule until 2026-08-06, when the project hit Todoist's per-project item
 cap and the rule's only remaining effect was a failed API call at the top of
 every turn. Failure 9 below is history, not a live rule. Todoist is a backlog
-to read when it is worth reading. **Claude still does not close a Todoist task
-— only Jet's satisfaction closes one — and never deletes one.**
+to read when it is worth reading. **Claude may close a task once the work is
+shipped and checked (Jet, 2026-11-04), and never deletes one.** See CLAUDE.md §1.
