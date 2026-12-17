@@ -144,7 +144,8 @@ same origin.
   what makes them theme-aware and printable, and it is how the Dropfleet
   generator already works.
 - **Operation Artemis is a separate button.** Its two scenarios — Escape and
-  Slayer of Kings, in `rules/Extra-Rules/Operation_Artemis_Rules_Update_1.1.0.pdf`
+  Slayer of Kings, in `rules/Operation_Artemis_Rules_Update_Version_1.4.0.pdf` (key `artemis` in
+  `data/dzc/sources.json`; `fetch_sources.py --recorded` fetches it)
   — are for the standalone Artemis box, PHR walkers against fauna, not a normal
   game of Dropzone. They do not belong mixed in with the sixteen.
 

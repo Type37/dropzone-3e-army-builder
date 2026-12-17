@@ -84,6 +84,10 @@ SOURCES = [
     # New with 3.02, and the only document that says what the errata CHANGED
     # per faction rather than in the core rules.
     ("faction-errata", r"Faction_Errata", "reference"),
+    # The standalone Artemis box's rules and its two scenarios. Nothing scans it
+    # yet; it is tracked so a new version is noticed before the Artemis button
+    # is built against an old one (1.1.0 was planned for, 1.4.0 was live).
+    ("artemis", r"^Operation_Artemis_Rules_Update", "reference"),
 ]
 
 PDF_RE = re.compile(r"https://cdn\.shopify\.com/[^\"'>\s]+\.pdf(?:\?[^\"'>\s]*)?")
@@ -91,7 +95,10 @@ DATE_RE = re.compile(r"_(\d{6})(?:\.pdf)?$")
 # A stamp of the wrong LENGTH is a typo in the link, not a date.
 TYPO_STAMP_RE = re.compile(r"_(\d{7,8})(?=\.pdf$)")
 # The edition point in a rulebook or errata name: "A5_Dropzone_3.02_Rulebook".
-POINT_RE = re.compile(r"_(\d+(?:\.\d+)+)_")
+# It may also END the name, "Operation_Artemis_Rules_Update_Version_1.4.0", and
+# a pattern that needed a closing underscore read that as no version at all, so
+# every later Artemis release would have compared equal to this one.
+POINT_RE = re.compile(r"_(\d+(?:\.\d+)+)(?=_|$)")
 
 
 def stamp(name: str) -> str:
